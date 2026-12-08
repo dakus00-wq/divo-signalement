@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DIVO SIGNALEMENT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<meta name="claude:search" content="Plateforme citoyenne de démonstration pour signaler les problèmes d’une ville (routes, déchets, caniveaux, éclairage, eau). Le citoyen dépose un signalement, reçoit un numéro de dossier et suit son traitement ; un tableau de bord permet aux agents de traiter les dossiers. Design bleu nuit et turquoise, carte schématique.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--navy:#0b1f3a;--tq:#0a8793;--bg:#fff;--bg2:#f1f4f8;--ink:#14243b;--mut:#566679;--line:#dbe2ea;--card:#fff;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1726;--bg2:#15213a;--ink:#e6edf6;--mut:#9fb0c5;--line:#2a3a55;--card:#172540;--tq:#2bb8c6;--bad:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1726;--bg2:#15213a;--ink:#e6edf6;--mut:#9fb0c5;--line:#2a3a55;--card:#172540;--tq:#2bb8c6;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.nav{background:var(--navy);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{color:#4fd8e4}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px}
+.nav nav a.on,.nav nav a:hover{background:rgba(255,255,255,.14)}
+.hero{background:linear-gradient(135deg,#0b1f3a,#12385e);color:#fff;padding:44px 0 36px}
+.hero .wrap{display:grid;gap:24px;grid-template-columns:1.2fr .8fr;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 10px}
+.hero p{opacity:.9;margin:0 0 20px}
+.btn{display:inline-block;padding:12px 18px;border:0;border-radius:10px;background:var(--tq);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;border:2px solid currentColor}
+.btn.sm{padding:7px 12px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:34px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:26px;margin:0 0 6px;color:var(--ink)}
+.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .ic{font-size:28px}
+.kpi b{display:block;font-size:30px;color:var(--tq)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:100px}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.map{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.pop{min-height:20px;margin-top:10px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;color:#fff;font-size:13px;font-weight:600}
+.demo{background:#f0b429;color:#14243b;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px}
+.tl{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+.tl li{position:relative;margin:0 0 16px;padding-left:14px}
+.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--tq);border:3px solid var(--bg)}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--tq)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+tr.sel{background:var(--bg2)}
+tr[onclick]{cursor:pointer}
+.ok{color:#16a34a;font-weight:700}
+.mut{color:var(--mut);font-size:14px}
+.notice{background:var(--bg2);border-left:4px solid #f0b429;padding:10px 14px;border-radius:8px;font-size:14px;margin:12px 0}
+footer{background:var(--navy);color:#cfd9e6;padding:28px 0;font-size:14px}
+footer a{color:#4fd8e4}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;max-width:90%;display:none;z-index:9}
+.big{font:800 28px/1.2 Consolas,monospace;color:var(--tq);letter-spacing:.04em}
+.card{box-shadow:0 1px 2px rgba(11,31,58,.06),0 10px 26px -14px rgba(11,31,58,.2);transition:transform .2s,box-shadow .2s}
+.grid>.card:hover{transform:translateY(-3px)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(rgba(79,216,228,.28),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 18px}.chips span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 12px;font-size:13px}
+.btn{transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.faq{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--card)}.faq summary{cursor:pointer;font-weight:700}
+.cta{background:linear-gradient(135deg,#0b1f3a,#12385e);color:#fff;border-radius:18px;padding:30px 20px;text-align:center}
+.cta p{max-width:560px;margin:8px auto 18px;opacity:.9}
+.ftgrid{display:grid;gap:22px;grid-template-columns:2fr 1fr 1fr}@media(max-width:700px){.ftgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero p,.chips{animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(12px)}}}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+.num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+.ic{color:var(--tq);margin-bottom:8px}
+.ico svg{width:20px;height:20px;margin-right:6px;color:var(--tq);vertical-align:-4px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="#accueil"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z" fill="#4fd8e4"/></svg>DIVO <span>SIGNALEMENT</span></a>
+<nav id="nav"><a href="#accueil" data-r="accueil">Accueil</a><a href="#signaler" data-r="signaler">Signaler</a><a href="#suivi" data-r="suivi">Suivre mon dossier</a><a href="#admin" data-r="admin">Espace administration</a></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap"><div class="ftgrid"><div><b style="color:#fff">DIVO SIGNALEMENT</b><p>La technologie au service des citoyens et du développement local.</p><p>Initiative citoyenne indépendante. Cette plateforme n’est ni gérée ni approuvée par la mairie de Divo. Les comptes institutionnels seront activés uniquement après un partenariat officiel.</p></div><div><b style="color:#fff">Navigation</b><p><a href="#signaler">Signaler un problème</a><br><a href="#suivi">Suivre mon dossier</a><br><a href="#admin">Espace administration</a></p></div><div><b style="color:#fff">Informations</b><details><summary>Confidentialité</summary><p>Les données personnelles (nom, téléphone, e-mail) servent uniquement au traitement des dossiers. Chaque citoyen n’accède qu’à son propre dossier. Les actions administratives sont journalisées.</p></details><p>Version de démonstration : les données affichées sont fictives.</p></div></div></div></footer>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=['Routes dégradées','Déchets et insalubrité','Caniveaux bouchés','Éclairage public','Fuites d’eau','Assainissement','Infrastructures publiques endommagées','Autres problèmes'];
+const ic=p=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;const ICON=['<path d="M6 21 9 3M18 21 15 3M12 4v3M12 11v3M12 18v3"/>','<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>','<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>','<path d="M3 8h10a4 4 0 0 1 4 4v8M3 8v4M17 20h4"/>','<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>','<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'].map(ic);
+const ST=['Reçu','En cours de vérification','Transmis au service compétent','En cours de traitement','Résolu','Non retenu'];
+const SC=['#64748b','#b45309','#7c3aed','#2563eb','#15803d','#b3261e'];
+const SERV=['Voirie','Hygiène et salubrité','Eau et assainissement','Éclairage public','Services techniques'];
+const CS=[0,1,2,3,2,2,4,4],AG=['Agent A (démo)','Agent B (démo)'];
+const RN={super:'Super administrateur',admin:'Administrateur institutionnel',agent:'Agent municipal'};
+const B={la0:5.80,la1:5.87,lo0:-5.40,lo1:-5.31};
+let DB,ROLE=null,SEL=null,PICK=null,PHOTO=null,TRK='',LAST=0,F={cat:'',st:'',q:''};
+const now=()=>new Date().toISOString().slice(0,16).replace('T',' ');
+function seed(){const S=[[0,'Chaussée très dégradée sur une longue portion, circulation difficile.',1,5.845,-5.365,3,'Haute'],[1,'Dépôt sauvage d’ordures qui s’accumule près du marché.',2,5.832,-5.350,1,'Moyenne'],[2,'Caniveau bouché, eau stagnante après la pluie.',3,5.851,-5.341,2,'Haute'],[3,'Lampadaire éteint depuis plusieurs semaines.',1,5.838,-5.372,0,'Basse'],[4,'Fuite sur la conduite principale de la rue.',2,5.826,-5.358,4,'Haute'],[5,'Fosse débordante près des habitations.',3,5.857,-5.331,0,'Haute'],[6,'Banc public et clôture de la place endommagés.',1,5.841,-5.345,5,'Basse'],[7,'Panneau de signalisation tombé au carrefour.',2,5.836,-5.380,3,'Moyenne']];
+return{reports:S.map((s,i)=>{const d='2026-11-'+String(8+i*3).padStart(2,'0')+' 09:00',h=[{d,st:0,note:'Signalement enregistré'}];if(s[5]>0)h.push({d:d.slice(0,8)+String(10+i*3),st:s[5],note:s[5]===5?'Hors compétence : dossier sans lien avec un service public.':'Mise à jour (donnée de démonstration)'});
+return{id:'DIV-2026-'+String(i+1).padStart(4,'0'),cat:s[0],desc:s[1],q:'Quartier démo '+s[2],lat:s[3],lng:s[4],date:d,st:s[5],prio:s[6],serv:s[5]>=2?SERV[CS[s[0]]]:'',agent:s[5]>=2?AG[i%2]:'',obs:h[h.length-1].note,hist:h,name:'Citoyen démo',tel:'00 00 00 00 00',anon:i%3===0,photo:null,demo:true}}),audit:[],notifs:[],inst:false}}
+function load(){try{const r=localStorage.getItem('divo');if(r)return JSON.parse(r)}catch(e){}return seed()}
+function persist(){try{localStorage.setItem('divo',JSON.stringify(DB))}catch(e){}}
+DB=load();
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3800)}
+const pill=s=>`<span class="pill" style="background:${SC[s]}">${ST[s]}</span>`;
+const px=(la,lo)=>[Math.min(594,Math.max(6,(lo-B.lo0)/(B.lo1-B.lo0)*600)),Math.min(394,Math.max(6,(1-(la-B.la0)/(B.la1-B.la0))*400))];
+function mapV(list,pick){let g='';for(let i=1;i<6;i++)g+=`<path d="M${i*100} 0V400M0 ${i*66}H600" stroke="var(--line)"/>`;
+return `<svg class="map" viewBox="0 0 600 400" ${pick?'onclick="pickAt(event)" style="cursor:crosshair"':''} role="img" aria-label="Carte schématique de Divo"><rect width="600" height="400" fill="var(--bg2)"/>${g}<text x="12" y="390" font-size="11" fill="var(--mut)">Carte schématique de démonstration</text>${list.map(r=>{const[x,y]=px(r.lat,r.lng);return `<circle cx="${x}" cy="${y}" r="9" fill="${SC[r.st]}" stroke="#fff" stroke-width="2" ${pick?'':`style="cursor:pointer" onclick="pop('${r.id}')"`}/>`}).join('')}</svg>`}
+function pop(id){const r=DB.reports.find(x=>x.id===id),b=$('.pop');if(!r||!b)return;b.innerHTML=`<div class="card"><span class="ico">${ICON[r.cat]}</span><b>${CATS[r.cat]}</b> ${pill(r.st)}${r.demo?'<span class="demo">DÉMO</span>':''}<p style="margin:6px 0">${esc(r.desc)}</p><span class="mut">${r.date.slice(0,10)} · ${esc(r.q)}</span>${r.photo?`<br><img src="${r.photo}" alt="Photo du signalement" style="max-width:220px;border-radius:8px;margin-top:8px">`:''}</div>`}
+function pickAt(e){const r=e.currentTarget.getBoundingClientRect();setPick(B.la1-(e.clientY-r.top)/r.height*(B.la1-B.la0),B.lo0+(e.clientX-r.left)/r.width*(B.lo1-B.lo0))}
+function setPick(la,lo){PICK={lat:la,lng:lo};$('#mapbox').innerHTML=mapV([{lat:la,lng:lo,st:3}],true);$('#coord').textContent='Position choisie : '+la.toFixed(5)+', '+lo.toFixed(5)}
+function gps(){if(!navigator.geolocation){toast('Géolocalisation indisponible : cliquez sur la carte.');return}navigator.geolocation.getCurrentPosition(p=>setPick(p.coords.latitude,p.coords.longitude),()=>toast('Position refusée : cliquez sur la carte.'))}
+function bars(map){const m=Math.max(1,...map.map(x=>x[1]));return map.map(([k,v])=>`<div class="bar"><span style="width:42%">${esc(k)}</span><i style="width:${v/m*50}%"></i><b>${v}</b></div>`).join('')}
+
+/* ---------- ACCUEIL ---------- */
+function home(){const R=DB.reports,n=s=>R.filter(r=>s.includes(r.st)).length;
+return `<div class="hero"><div class="wrap"><div><h1>Votre problème mérite une réponse.</h1><p>La technologie au service des citoyens et du développement local. Signalez un problème de votre quartier et suivez son traitement.</p><div class="chips"><span>Numéro de dossier unique</span><span>Signalement confidentiel</span><span>Suivi en ligne</span></div><div class="row"><a class="btn" href="#signaler">Signaler un problème</a><a class="btn alt" href="#suivi">Suivre mon signalement</a></div></div>
+<svg viewBox="0 0 320 220" role="img" aria-label="Ville connectée"><g fill="#1c4a78"><rect x="20" y="110" width="50" height="90"/><rect x="80" y="70" width="60" height="130"/><rect x="150" y="100" width="45" height="100"/><rect x="205" y="60" width="55" height="140"/><rect x="268" y="120" width="40" height="80"/></g><g fill="#4fd8e4" opacity=".8"><rect x="92" y="84" width="10" height="10"/><rect x="112" y="84" width="10" height="10"/><rect x="218" y="76" width="10" height="10"/><rect x="238" y="96" width="10" height="10"/></g><rect y="200" width="320" height="6" fill="#4fd8e4"/><path d="M160 20a22 22 0 0 0-22 22c0 16 22 40 22 40s22-24 22-40a22 22 0 0 0-22-22z" fill="#f0b429"/><circle cx="160" cy="42" r="8" fill="#0b1f3a"/><circle cx="45" cy="190" r="6" fill="#fff"/><circle cx="170" cy="190" r="6" fill="#fff"/><circle cx="285" cy="190" r="6" fill="#fff"/></svg></div></div>
+<section><div class="wrap"><h2>Comment ça marche</h2><p class="sub">Un parcours en trois étapes, accessible depuis un téléphone.</p><div class="grid"><div class="card"><div class="num">1</div><b>Je signale</b><p class="mut">Je décris le problème, j’ajoute une photo et ma position.</p></div><div class="card"><div class="num">2</div><b>Je reçois un numéro</b><p class="mut">Un numéro de dossier unique me permet de suivre.</p></div><div class="card"><div class="num">3</div><b>Je suis l’évolution</b><p class="mut">Du dépôt à la résolution, chaque étape est visible.</p></div></div></div></section>
+<section class="alt"><div class="wrap"><h2>Ce que vous pouvez signaler</h2><p class="sub">Huit catégories pour couvrir les problèmes du quotidien.</p><div class="grid">${CATS.map((c,i)=>`<div class="card"><div class="ic">${ICON[i]}</div><b>${c}</b></div>`).join('')}</div></div></section>
+<section><div class="wrap"><h2>Carte et chiffres</h2><p class="sub">Données de démonstration <span class="demo">DÉMO</span> : elles ne représentent pas de véritables réclamations.</p><div class="grid" style="margin-bottom:14px"><div class="card kpi"><b>${R.length}</b>signalements</div><div class="card kpi"><b>${n([0,1])}</b>en attente</div><div class="card kpi"><b>${n([2,3])}</b>en cours</div><div class="card kpi"><b>${n([4])}</b>résolus</div></div>${mapV(R)}<div class="pop mut">Touchez un point pour voir le détail.</div></div></section>
+<section class="alt"><div class="wrap"><h2>Pourquoi DIVO SIGNALEMENT</h2><div class="grid"><div class="card"><b>Accessible</b><p class="mut">Un formulaire en français, conçu pour le smartphone.</p></div><div class="card"><b>Transparent</b><p class="mut">Un statut et un historique pour chaque dossier.</p></div><div class="card"><b>Efficace</b><p class="mut">Classement, priorités, cartographie et statistiques à l’usage des services.</p></div><div class="card"><b>Confidentiel</b><p class="mut">Signalement confidentiel possible et accès aux données limité par rôle.</p></div></div></div></section>
+<section><div class="wrap" style="max-width:760px"><h2>Questions fréquentes</h2>
+<details class="faq"><summary>Qui traite mon signalement ?</summary><p class="mut">DIVO SIGNALEMENT est une initiative citoyenne indépendante. Les signalements sont enregistrés et suivis ici, puis destinés à être transmis aux services compétents dans le cadre de partenariats à venir.</p></details>
+<details class="faq"><summary>Mon identité est-elle protégée ?</summary><p class="mut">Oui. Vous pouvez demander la confidentialité : votre nom n’est alors pas montré aux agents. Seul votre numéro de dossier permet de consulter votre signalement.</p></details>
+<details class="faq"><summary>Comment suivre mon dossier ?</summary><p class="mut">Après l’envoi, un numéro du type DIV-2026-0001 s’affiche. Saisissez-le dans « Suivre mon dossier » pour voir le statut et l’historique.</p></details></div></section>
+<section><div class="wrap"><div class="cta"><h2 style="color:#fff">Vous représentez une institution ?</h2><p>La plateforme est conçue pour être activée avec les services municipaux après un partenariat officiel. Découvrez l’espace de traitement des dossiers (démonstration).</p><a class="btn" href="#admin">Voir l’espace administration</a></div></div></section>`}
+
+/* ---------- SIGNALER ---------- */
+function rep(){PICK=null;PHOTO=null;return `<section><div class="wrap" style="max-width:720px"><h2>Signaler un problème</h2><p class="sub">Les champs marqués * sont obligatoires.</p>
+<div class="card"><div class="two"><div><label for="fn">Nom et prénom *</label><input id="fn" autocomplete="name"></div><div><label for="ft">Téléphone *</label><input id="ft" type="tel" autocomplete="tel"></div></div>
+<label><input id="fa" type="checkbox" style="width:auto"> Signalement confidentiel : mon nom ne sera pas montré aux agents</label>
+<label for="fm">E-mail (facultatif, pour les notifications)</label><input id="fm" type="email">
+<label for="fc">Catégorie *</label><select id="fc"><option value="">Choisir…</option>${CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select>
+<label for="fd">Description détaillée *</label><textarea id="fd"></textarea>
+<label for="fq">Quartier ou village *</label><input id="fq">
+<label>Localisation *</label><button class="btn sm" type="button" onclick="gps()">Utiliser ma position</button><div id="mapbox" style="margin-top:8px">${mapV([],true)}</div><div id="coord" class="mut">Ou touchez la carte pour placer le problème.</div>
+<label for="fp">Photo (JPG, PNG ou WebP, 5 Mo max)</label><input id="fp" type="file" accept="image/jpeg,image/png,image/webp" onchange="pho(this)"><img id="pv" alt="Aperçu" hidden style="max-width:200px;margin-top:8px;border-radius:8px">
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<p><button class="btn" type="button" onclick="send()">Envoyer mon signalement</button></p></div></div></section>`}
+function pho(i){const f=i.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>5e6){toast('Photo refusée : JPG, PNG ou WebP, 5 Mo maximum.');i.value='';return}
+const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);PHOTO=c.toDataURL('image/jpeg',.7);$('#pv').src=PHOTO;$('#pv').hidden=false};im.src=r.result};r.readAsDataURL(f)}
+function send(){if($('#hp').value)return;if(Date.now()-LAST<30000){toast('Merci de patienter 30 secondes entre deux signalements.');return}
+const g=i=>$(i).value.trim(),v={n:g('#fn'),t:g('#ft'),c:g('#fc'),d:g('#fd'),q:g('#fq')};
+if(!v.n||!v.t||v.c===''||v.d.length<10||!v.q){toast('Complétez les champs obligatoires (description : 10 caractères minimum).');return}
+if(!PICK){toast('Indiquez la localisation : position GPS ou point sur la carte.');return}
+const id='DIV-2026-'+String(DB.reports.length+1).padStart(4,'0'),d=now();
+DB.reports.push({id,cat:+v.c,desc:v.d,q:v.q,lat:PICK.lat,lng:PICK.lng,date:d,st:0,prio:'Moyenne',serv:'',agent:'',obs:'',hist:[{d,st:0,note:'Signalement enregistré'}],name:v.n,tel:v.t,mail:g('#fm'),anon:$('#fa').checked,photo:PHOTO,demo:false});
+DB.notifs.push({id,m:'E-mail (simulé) : votre signalement est enregistré.'});persist();LAST=Date.now();TRK=id;
+$('#app').innerHTML=`<section><div class="wrap" style="max-width:620px"><div class="card" style="text-align:center"><div class="num" style="margin:0 auto 12px">&#10003;</div><h2>Signalement envoyé</h2><p>Conservez votre numéro de dossier :</p><div class="big">${id}</div><p class="mut">Une notification par e-mail est prévue (simulée dans cette démonstration).</p><a class="btn" href="#suivi">Suivre ce dossier</a></div></div></section>`;window.scrollTo(0,0)}
+
+/* ---------- SUIVI ---------- */
+function track(){return `<section><div class="wrap" style="max-width:720px"><h2>Suivre mon signalement</h2><p class="sub">Saisissez votre numéro de dossier (exemple : DIV-2026-0001).</p><div class="row"><input id="tr" value="${esc(TRK)}" placeholder="DIV-2026-0000" style="flex:1"><button class="btn" onclick="TRK=$('#tr').value.trim().toUpperCase();$('#tres').innerHTML=trk()">Rechercher</button></div><div id="tres" style="margin-top:16px">${TRK?trk():''}</div></div></section>`}
+function trk(){const r=DB.reports.find(x=>x.id===TRK);if(!TRK)return '';if(!r)return '<div class="notice">Aucun dossier trouvé avec ce numéro.</div>';
+return `<div class="card"><div class="mut">Dossier</div><div class="big">${r.id}</div>${r.demo?'<span class="demo">DONNÉE DE DÉMONSTRATION</span>':''}<p><span class="ico">${ICON[r.cat]}</span><b>${CATS[r.cat]}</b> ${pill(r.st)}</p><p class="mut">Déposé le ${r.date.slice(0,10)} · ${esc(r.q)} · Position ${r.lat.toFixed(4)}, ${r.lng.toFixed(4)}<br>Service responsable : ${r.serv||'pas encore affecté'}</p>${r.obs?`<p><b>Observations :</b> ${esc(r.obs)}</p>`:''}<h3 style="margin:14px 0 0">Historique</h3><ul class="tl">${r.hist.map(h=>`<li><b>${ST[h.st]}</b><br><span class="mut">${h.d} · ${esc(h.note)}</span></li>`).join('')}</ul></div>`}
+
+/* ---------- ADMIN ---------- */
+function login(){return `<section><div class="wrap" style="max-width:620px"><h2>Espace administration</h2><p class="sub">Accès réservé aux administrateurs et aux agents autorisés.</p><div class="card"><div class="notice">Démonstration : choisissez un rôle pour explorer. En production, la connexion passe par une authentification sécurisée (Supabase Auth) et des permissions par rôle.</div><div class="row" style="flex-direction:column">${Object.keys(RN).map(k=>`<button class="btn" onclick="ROLE='${k}';SEL=null;route()">Entrer comme ${RN[k]}</button>`).join('')}</div></div></div></section>`}
+function admin(){if(!ROLE)return login();const A=ROLE==='agent',all=DB.reports,L=(A?all.filter(r=>r.agent===AG[0]):all),qs=[...new Set(all.map(r=>r.q))],
+V=L.filter(r=>(F.cat===''||r.cat==F.cat)&&(F.st===''||r.st==F.st)&&(!F.q||r.q===F.q)),n=s=>L.filter(r=>s.includes(r.st)).length;
+const cnt=(f,keys)=>keys.map(k=>[k.l,L.filter(r=>f(r)===k.v).length]);
+return `<section><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h2>Tableau de bord</h2><div><span class="mut">${RN[ROLE]}</span> <button class="btn sm alt" style="color:var(--ink)" onclick="ROLE=null;route()">Quitter</button></div></div>
+${DB.inst?'':'<div class="notice">Initiative citoyenne indépendante : les comptes institutionnels ne sont pas activés. Ils le seront après un partenariat officiel.</div>'}
+${A?'<div class="notice">Rôle agent : vous voyez uniquement les dossiers qui vous sont affectés et pouvez modifier leur statut.</div>':''}
+<div class="grid" style="margin:14px 0"><div class="card kpi"><b>${L.length}</b>total</div><div class="card kpi"><b>${n([0])}</b>reçus</div><div class="card kpi"><b>${n([0,1])}</b>en attente</div><div class="card kpi"><b>${n([2,3])}</b>en cours</div><div class="card kpi"><b>${n([4])}</b>résolus</div></div>
+<div class="grid"><div class="card"><b>Par catégorie</b>${bars(cnt(r=>r.cat,CATS.map((l,v)=>({l,v}))).filter(x=>x[1]))}</div><div class="card"><b>Par quartier</b>${bars(cnt(r=>r.q,qs.map(q=>({l:q,v:q}))))}</div></div>
+<h3>Carte et dossiers</h3><div class="row"><select aria-label="Catégorie" onchange="F.cat=this.value;route()"><option value="">Toutes catégories</option>${CATS.map((c,i)=>`<option value="${i}" ${F.cat==i&&F.cat!==''?'selected':''}>${c}</option>`).join('')}</select><select aria-label="Statut" onchange="F.st=this.value;route()"><option value="">Tous statuts</option>${ST.map((c,i)=>`<option value="${i}" ${F.st==i&&F.st!==''?'selected':''}>${c}</option>`).join('')}</select><select aria-label="Quartier" onchange="F.q=this.value;route()"><option value="">Tous quartiers</option>${qs.map(q=>`<option ${F.q===q?'selected':''}>${esc(q)}</option>`).join('')}</select></div>
+<div style="margin:12px 0">${mapV(V)}<div class="pop mut">Touchez un point pour voir le détail.</div></div>
+<div class="tbl card"><table><tr><th>Dossier</th><th>Catégorie</th><th>Date</th><th>Quartier</th><th>Priorité</th><th>Statut</th><th>Agent</th></tr>${V.map(r=>`<tr class="${SEL===r.id?'sel':''}" onclick="SEL='${r.id}';route()"><td><b>${r.id}</b>${r.demo?'<span class="demo">DÉMO</span>':''}</td><td>${CATS[r.cat]}</td><td>${r.date.slice(0,10)}</td><td>${esc(r.q)}</td><td>${r.prio}</td><td>${pill(r.st)}</td><td>${r.agent||'—'}</td></tr>`).join('')||'<tr><td colspan="7">Aucun dossier.</td></tr>'}</table></div>
+${SEL?detail(A):''}
+${A?'':`<div class="row" style="margin-top:14px"><button class="btn sm" onclick="exp()">Exporter les statistiques (CSV)</button></div><div id="ex"></div>`}
+${ROLE==='super'?`<h3>Administration</h3><div class="card"><label style="margin:0"><input type="checkbox" style="width:auto" ${DB.inst?'checked':''} onchange="DB.inst=this.checked;DB.audit.unshift({d:now(),who:RN.super,a:'Comptes institutionnels '+(this.checked?'activés':'désactivés')});persist();route()"> Activer les comptes institutionnels (uniquement après partenariat officiel)</label><h3>Journal des actions</h3>${DB.audit.slice(0,8).map(a=>`<div class="mut">${a.d} · ${a.who} · ${esc(a.a)}</div>`).join('')||'<span class="mut">Aucune action pour l’instant.</span>'}</div>`:''}
+</div></section>`}
+function detail(A){const r=DB.reports.find(x=>x.id===SEL);if(!r)return '';const o=(a,s)=>a.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('');
+return `<div class="card" style="margin-top:14px"><h3 style="margin-top:0">${r.id} · ${CATS[r.cat]} ${pill(r.st)}</h3><p>${esc(r.desc)}</p><p class="mut">${esc(r.q)} · ${r.lat.toFixed(5)}, ${r.lng.toFixed(5)} · Déposant : ${r.anon&&A?'Confidentiel':esc(r.name)+' · '+esc(r.tel)}${r.anon&&!A?' (a demandé la confidentialité)':''}</p>${r.photo?`<img src="${r.photo}" alt="Photo du signalement" style="max-width:240px;border-radius:8px">`:''}
+<div class="two"><div><label for="fsv">Service</label><select id="fsv" ${A?'disabled':''}><option value="">Non affecté</option>${o(SERV,r.serv)}</select></div><div><label for="fag">Agent responsable</label><select id="fag" ${A?'disabled':''}><option value="">Aucun</option>${o(AG,r.agent)}</select></div><div><label for="fpr">Priorité</label><select id="fpr" ${A?'disabled':''}>${o(['Basse','Moyenne','Haute'],r.prio)}</select></div><div><label for="fst">Statut</label><select id="fst">${ST.map((s,i)=>`<option value="${i}" ${i===r.st?'selected':''}>${s}</option>`).join('')}</select></div></div>
+<label for="fnote">Observation (motif obligatoire si « Non retenu »)</label><textarea id="fnote"></textarea><p><button class="btn" onclick="save()">Enregistrer</button></p>
+<b>Historique</b><ul class="tl">${r.hist.map(h=>`<li><b>${ST[h.st]}</b><br><span class="mut">${h.d} · ${esc(h.note)}</span></li>`).join('')}</ul></div>`}
+function save(){const r=DB.reports.find(x=>x.id===SEL),st=+$('#fst').value,note=$('#fnote').value.trim();if(st===5&&!note){toast('Indiquez le motif du rejet.');return}
+if(ROLE!=='agent'){r.serv=$('#fsv').value;r.agent=$('#fag').value;r.prio=$('#fpr').value}
+if(st!==r.st||note){r.st=st;r.obs=note||r.obs;r.hist.push({d:now(),st,note:note||ST[st]})}
+DB.audit.unshift({d:now(),who:RN[ROLE],a:r.id+' → '+ST[st]});DB.notifs.push({id:r.id,m:'E-mail (simulé) : '+ST[st]});persist();toast('Dossier mis à jour. Notification e-mail simulée.');route()}
+function exp(){const rows=[['dossier','categorie','date','quartier','priorite','statut','service','agent']].concat(DB.reports.map(r=>[r.id,CATS[r.cat],r.date,r.q,r.prio,ST[r.st],r.serv,r.agent]));
+const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');DB.audit.unshift({d:now(),who:RN[ROLE],a:'Export des statistiques'});persist();
+$('#ex').innerHTML=`<label for="exa">Copiez ce contenu CSV</label><textarea id="exa" readonly>${esc(t)}</textarea>`}
+
+function route(){const r=(location.hash||'#accueil').slice(1);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+$('#app').innerHTML=({accueil:home,signaler:rep,suivi:track,admin}[r]||home)();if(r==='signaler'||r==='suivi')window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
