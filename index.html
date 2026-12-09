@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DIVO SIGNALEMENT</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
-<meta name="claude:search" content="Plateforme citoyenne de démonstration pour signaler les problèmes d’une ville (routes, déchets, caniveaux, éclairage, eau). Le citoyen dépose un signalement, reçoit un numéro de dossier et suit son traitement ; un tableau de bord permet aux agents de traiter les dossiers. Design bleu nuit et turquoise, carte schématique.">
+<meta name="claude:search" content="Plateforme citoyenne de démonstration pour signaler les problèmes d’une ville (routes, déchets, caniveaux, éclairage, eau). Le citoyen dépose un signalement, reçoit un numéro de dossier et suit son traitement ; un tableau de bord permet aux agents de traiter les dossiers. Design bleu nuit et turquoise, carte OpenStreetMap.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
 --navy:#0b1f3a;--tq:#0a8793;--bg:#fff;--bg2:#f1f4f8;--ink:#14243b;--mut:#566679;--line:#dbe2ea;--card:#fff;--bad:#b3261e}
@@ -47,6 +49,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 textarea{min-height:100px}
 .two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 @media(max-width:620px){.two{grid-template-columns:1fr}}
+.lmap{width:100%;height:360px;border-radius:12px;border:1px solid var(--line);position:relative;z-index:0;isolation:isolate}
 .map{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
 .pop{min-height:20px;margin-top:10px}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;color:#fff;font-size:13px;font-weight:600}
@@ -115,12 +118,20 @@ DB=load();
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3800)}
 const pill=s=>`<span class="pill" style="background:${SC[s]}">${ST[s]}</span>`;
 const px=(la,lo)=>[Math.min(594,Math.max(6,(lo-B.lo0)/(B.lo1-B.lo0)*600)),Math.min(394,Math.max(6,(1-(la-B.la0)/(B.la1-B.la0))*400))];
-function mapV(list,pick){let g='';for(let i=1;i<6;i++)g+=`<path d="M${i*100} 0V400M0 ${i*66}H600" stroke="var(--line)"/>`;
+const MQ=[];let MAPS=[],PM=null,PMK=null;
+function mapV(list,pick){if(!window.L)return mapSVG(list,pick);const id='lm'+MQ.length;MQ.push({id,list,pick});return `<div id="${id}" class="lmap" role="region" aria-label="Carte de Divo"></div>`}
+function initMaps(){MAPS.forEach(m=>{try{m.remove()}catch(e){}});MAPS=[];PM=null;PMK=null;
+while(MQ.length){const q=MQ.shift(),el=document.getElementById(q.id);if(!el)continue;
+const m=L.map(el).fitBounds([[B.la0,B.lo0],[B.la1,B.lo1]]);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);MAPS.push(m);
+if(q.pick){PM=m;m.on('click',e=>setPick(e.latlng.lat,e.latlng.lng))}
+else q.list.forEach(r=>L.circleMarker([r.lat,r.lng],{radius:10,color:'#fff',weight:2,fillColor:SC[r.st],fillOpacity:1}).addTo(m).on('click',()=>pop(r.id)))}}
+function mapSVG(list,pick){let g='';for(let i=1;i<6;i++)g+=`<path d="M${i*100} 0V400M0 ${i*66}H600" stroke="var(--line)"/>`;
 return `<svg class="map" viewBox="0 0 600 400" ${pick?'onclick="pickAt(event)" style="cursor:crosshair"':''} role="img" aria-label="Carte schématique de Divo"><rect width="600" height="400" fill="var(--bg2)"/>${g}<text x="12" y="390" font-size="11" fill="var(--mut)">Carte schématique de démonstration</text>${list.map(r=>{const[x,y]=px(r.lat,r.lng);return `<circle cx="${x}" cy="${y}" r="9" fill="${SC[r.st]}" stroke="#fff" stroke-width="2" ${pick?'':`style="cursor:pointer" onclick="pop('${r.id}')"`}/>`}).join('')}</svg>`}
 function pop(id){const r=DB.reports.find(x=>x.id===id),b=$('.pop');if(!r||!b)return;b.innerHTML=`<div class="card"><span class="ico">${ICON[r.cat]}</span><b>${CATS[r.cat]}</b> ${pill(r.st)}${r.demo?'<span class="demo">DÉMO</span>':''}<p style="margin:6px 0">${esc(r.desc)}</p><span class="mut">${r.date.slice(0,10)} · ${esc(r.q)}</span>${r.photo?`<br><img src="${r.photo}" alt="Photo du signalement" style="max-width:220px;border-radius:8px;margin-top:8px">`:''}</div>`}
 function pickAt(e){const r=e.currentTarget.getBoundingClientRect();setPick(B.la1-(e.clientY-r.top)/r.height*(B.la1-B.la0),B.lo0+(e.clientX-r.left)/r.width*(B.lo1-B.lo0))}
-function setPick(la,lo){PICK={lat:la,lng:lo};$('#mapbox').innerHTML=mapV([{lat:la,lng:lo,st:3}],true);$('#coord').textContent='Position choisie : '+la.toFixed(5)+', '+lo.toFixed(5)}
-function gps(){if(!navigator.geolocation){toast('Géolocalisation indisponible : cliquez sur la carte.');return}navigator.geolocation.getCurrentPosition(p=>setPick(p.coords.latitude,p.coords.longitude),()=>toast('Position refusée : cliquez sur la carte.'))}
+function setPick(la,lo,center){PICK={lat:la,lng:lo};if(PM){if(PMK)PMK.setLatLng([la,lo]);else PMK=L.circleMarker([la,lo],{radius:10,color:'#fff',weight:2,fillColor:SC[3],fillOpacity:1}).addTo(PM);if(center)PM.setView([la,lo],Math.max(PM.getZoom(),16))}else{$('#mapbox').innerHTML=mapSVG([{lat:la,lng:lo,st:3}],true)}$('#coord').textContent='Position choisie : '+la.toFixed(5)+', '+lo.toFixed(5)}
+function gps(){if(!navigator.geolocation){toast('Géolocalisation indisponible : cliquez sur la carte.');return}navigator.geolocation.getCurrentPosition(p=>setPick(p.coords.latitude,p.coords.longitude,true),()=>toast('Position refusée : cliquez sur la carte.'))}
 function bars(map){const m=Math.max(1,...map.map(x=>x[1]));return map.map(([k,v])=>`<div class="bar"><span style="width:42%">${esc(k)}</span><i style="width:${v/m*50}%"></i><b>${v}</b></div>`).join('')}
 
 /* ---------- ACCUEIL ---------- */
@@ -196,7 +207,7 @@ const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).jo
 $('#ex').innerHTML=`<label for="exa">Copiez ce contenu CSV</label><textarea id="exa" readonly>${esc(t)}</textarea>`}
 
 function route(){const r=(location.hash||'#accueil').slice(1);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
-$('#app').innerHTML=({accueil:home,signaler:rep,suivi:track,admin}[r]||home)();if(r==='signaler'||r==='suivi')window.scrollTo(0,0)}
+$('#app').innerHTML=({accueil:home,signaler:rep,suivi:track,admin}[r]||home)();if(window.L)initMaps();if(r==='signaler'||r==='suivi')window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 </script>
 </body>
